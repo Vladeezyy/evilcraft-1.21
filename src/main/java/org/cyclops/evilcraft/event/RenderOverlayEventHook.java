@@ -1,15 +1,15 @@
 package org.cyclops.evilcraft.event;
 
+import net.minecraft.client.gui.GuiPipeline;
+
 import org.cyclops.evilcraft.fabric.cyclopscore.helper.IModHelpersNeoForge;
 import com.mojang.blaze3d.platform.Window;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.cyclops.evilcraft.fabric.capabilities.Capabilities;
-import org.cyclops.evilcraft.fabric.event.RenderGuiEvent;
+import org.cyclops.evilcraft.fabric.event.RenderHudEvent;
 import org.cyclops.evilcraft.fabric.fluids.FluidStack;
 import org.cyclops.evilcraft.fabric.transfer.ResourceHandler;
 import org.cyclops.evilcraft.fabric.transfer.ItemAccess;
@@ -34,7 +34,7 @@ public class RenderOverlayEventHook {
     protected static final Identifier BLOOD_OVERLAY = Identifier.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/overlay.png");
 
     private int filledHeight = -1;
-    public void onRenderOverlayEvent(RenderGuiEvent.Post event) {
+    public void onRenderOverlayEvent(RenderHudEvent.Post event) {
         if (!shouldRenderOverlays()) {
             return;
         }
@@ -42,7 +42,7 @@ public class RenderOverlayEventHook {
         renderBloodOverlay(event);
     }
 
-    public void renderBroomOverlay(RenderGuiEvent.Post event) {
+    public void renderBroomOverlay(RenderHudEvent.Post event) {
         Player player = Minecraft.getInstance().player;
         if (player.getVehicle() instanceof EntityBroom) {
             EntityBroom broom = (EntityBroom) player.getVehicle();
@@ -51,12 +51,12 @@ public class RenderOverlayEventHook {
             int height = 21;
             int width = 21;
             RenderOverlayEventHook.OverlayPosition overlayPosition = RenderOverlayEventHook.OverlayPosition.values()[
-                    Mth.clamp(ItemBroomConfig.guiOverlayPosition, 0, RenderOverlayEventHook.OverlayPosition.values().length - 1)];
+                    Math.clamp(ItemBroomConfig.guiOverlayPosition, 0, RenderOverlayEventHook.OverlayPosition.values().length - 1)];
             int x = overlayPosition.getX(resolution, width, height) + ItemBroomConfig.guiOverlayPositionOffsetX;
             int y = overlayPosition.getY(resolution, width, height) + ItemBroomConfig.guiOverlayPositionOffsetY;
 
             // Render slot
-            event.getGuiGraphics().blit(RenderPipelines.GUI_TEXTURED, BROOM_OVERLAY, x, y, 11, 0, 24, 24, 256, 256);
+            event.getGuiGraphics().blit(GuiPipeline.TEXTURED, BROOM_OVERLAY, x, y, 11, 0, 24, 24, 256, 256);
 
             // Render item
             event.getGuiGraphics().item(broomStack, x + 3, y + 3);
@@ -65,7 +65,7 @@ public class RenderOverlayEventHook {
         }
     }
 
-    public void renderBloodOverlay(RenderGuiEvent.Post event) {
+    public void renderBloodOverlay(RenderHudEvent.Post event) {
         Player player = Minecraft.getInstance().player;
         if (GeneralConfig.bloodGuiOverlay) {
             if (filledHeight < 0 || IModHelpers.get().getWorldHelpers().efficientTick(player.level(), 50)) {
@@ -92,13 +92,13 @@ public class RenderOverlayEventHook {
 
             if (filledHeight > 0) {
                 RenderOverlayEventHook.OverlayPosition overlayPosition = RenderOverlayEventHook.OverlayPosition.values()[
-                        Mth.clamp(GeneralConfig.bloodGuiOverlayPosition, 0, RenderOverlayEventHook.OverlayPosition.values().length - 1)];
+                        Math.clamp(GeneralConfig.bloodGuiOverlayPosition, 0, RenderOverlayEventHook.OverlayPosition.values().length - 1)];
                 Window resolution = Minecraft.getInstance().getWindow();
                 int x = overlayPosition.getX(resolution, WIDTH, HEIGHT) + GeneralConfig.bloodGuiOverlayPositionOffsetX;
                 int y = overlayPosition.getY(resolution, WIDTH, HEIGHT) + GeneralConfig.bloodGuiOverlayPositionOffsetY;
 
-                event.getGuiGraphics().blit(RenderPipelines.GUI_TEXTURED, BLOOD_OVERLAY, x, y, 0, 0, WIDTH, HEIGHT, 256, 256);
-                event.getGuiGraphics().blit(RenderPipelines.GUI_TEXTURED, BLOOD_OVERLAY, x, y + (HEIGHT - filledHeight), WIDTH, HEIGHT - filledHeight, WIDTH, filledHeight, 256, 256);
+                event.getGuiGraphics().blit(GuiPipeline.TEXTURED, BLOOD_OVERLAY, x, y, 0, 0, WIDTH, HEIGHT, 256, 256);
+                event.getGuiGraphics().blit(GuiPipeline.TEXTURED, BLOOD_OVERLAY, x, y + (HEIGHT - filledHeight), WIDTH, HEIGHT - filledHeight, WIDTH, filledHeight, 256, 256);
             }
         }
     }

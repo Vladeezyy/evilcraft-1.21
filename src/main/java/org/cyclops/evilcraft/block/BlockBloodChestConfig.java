@@ -1,7 +1,8 @@
 package org.cyclops.evilcraft.block;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+
 import com.google.common.collect.Lists;
-import net.minecraft.world.level.block.SoundType;
 import org.cyclops.cyclopscore.config.ConfigurablePropertyCommon;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockClientConfig;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfigCommon;
@@ -39,7 +40,7 @@ public class BlockBloodChestConfig extends BlockConfigCommon<ModBaseNeoForge<?>>
                 (eConfig, properties) -> new BlockBloodChest(properties
                         .requiresCorrectToolForDrops()
                         .strength(2.5F)
-                        .sound(SoundType.WOOD)
+                        .sound(BlockSoundSets.WOOD)
                         .isValidSpawn((_, _, _, _) -> false)),
                 (eConfig, block) -> new ItemBlockFluidContainer(block, eConfig.createDefaultItemProperties())
         );

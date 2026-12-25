@@ -1,4 +1,17 @@
-# Port log: EvilCraft Fabric 1.21.1 -> 26.1.2 -> 26.2 -> 26.3 (WIP)
+# Port log: EvilCraft Fabric 1.21.1 -> 26.1.2 -> 26.2 -> 26.3 -> 26.4 (WIP)
+
+Status of this branch, 26.4 (2026-12-25, built against 26.4.1): **works on server and client in automatic tests; nobody has played it, no release.**
+- Built on mc/26.3; upstream's `master-26` merged from 267a5e7da to 4a88f06a5 with `merge_upstream.py`: its 26.4 and 26.4.1 updates and the fixes #1299, #1300, #1308, #1317, #1325 with their GameTests. Mod version stays 1.2.109.1.
+- GameTests 122/122, client scene 32 checks OK, production server and client OK, all on 26.4.1. GameTests 122/122 on 26.4 as well (Fabric API 0.170.0), with byte-identical classes; no client run on 26.4.
+- Fluids: one `Fluid` per liquid (`BaseFlowingFluid`, vanilla `Fluid.Properties`); `<id>_flowing` is a registry alias, added after the fluid itself. 26.4 lets every fluid push and slow entities on Fabric too, so blood and poison now do.
+- Client registrations go to `BuiltInClientRegistries` through Cyclops Core; the item model and special renderer events are gone.
+- Broom: `dismountsUnderwater()` is `dismountsUnderFluid` of upstream. The 26.3 Fabric port had lost that hook: brooms with the swimming modifier dismounted in water.
+- Stripping: `ItemEvents.USE_ON` with vanilla's own `BlockTransformer` instead of `UseBlockCallback`. Found by upstream's new tests: the old way ran before the block's own use and also worked in adventure mode.
+- Config: Cyclops Core writes `evilcraft-synced.toml` and `evilcraft-local.toml` (26.3: `-server`, `-common`), same contents. Old files are not read.
+- Scripts: `PORT=25650 tools/servertest.sh` / `prodtest.sh` when 25565 is taken.
+- Known, as on 26.3 and not changed: undead wood does not burn on Fabric (`getIgniteOdds` / `getBurnOdds` are NeoForge methods, nothing registers the blocks in `FlammableBlockRegistry`); the outer layer of a drowned vengeance spirit is opaque (as upstream).
+
+Below: 26.3, 26.2, then 26.1.2.
 
 Status of this branch, 26.3 (2026-11-05): **works on server and client in automatic tests; nobody has played it, no release.**
 - Built on mc/26.2. `master-26` contains all of the LTS branch, so `merge_upstream.py` merges from the head of `master-26.2` to `master-26`. Mod version stays 1.2.109 (upstream's `mod_version` on that branch says 1.2.98).

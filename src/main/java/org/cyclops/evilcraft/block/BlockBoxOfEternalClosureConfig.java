@@ -1,11 +1,12 @@
 package org.cyclops.evilcraft.block;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.level.block.SoundType;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockClientConfig;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfigCommon;
 import org.cyclops.cyclopscore.helper.IModHelpers;
@@ -32,7 +33,7 @@ public class BlockBoxOfEternalClosureConfig extends BlockConfigCommon<ModBaseNeo
                 (eConfig, properties) -> new BlockBoxOfEternalClosure(properties
                         .requiresCorrectToolForDrops()
                         .strength(2.5F)
-                        .sound(SoundType.METAL)),
+                        .sound(BlockSoundSets.METAL)),
                 (eConfig, block) -> new ItemBlockBoxOfEternalClosure(block, eConfig.createDefaultItemProperties())
         );
         org.cyclops.evilcraft.fabric.event.ModLifecycle.afterRegistries(this::onDefaultDataComponentsBound);

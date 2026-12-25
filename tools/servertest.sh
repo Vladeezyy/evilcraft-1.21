@@ -8,8 +8,9 @@ LOG=build/servertest.log
 mkdir -p build run-server
 echo "eula=true" > run-server/eula.txt
 [ "$KEEP_WORLD" = 1 ] || rm -rf run-server/world
-if lsof -iTCP:25565 -sTCP:LISTEN >/dev/null 2>&1; then echo "PORT BUSY: 25565"; exit 1; fi
-printf 'online-mode=false\nspawn-protection=0\n' > run-server/server.properties
+PORT=${PORT:-25565}   # PORT=25650 tools/...: another port when 25565 is taken
+if lsof -iTCP:"$PORT" -sTCP:LISTEN >/dev/null 2>&1; then echo "PORT BUSY: $PORT"; exit 1; fi
+printf 'online-mode=false\nspawn-protection=0\nserver-port=%s\n' "$PORT" > run-server/server.properties
 ./gradlew runServer --console=plain > "$LOG" 2>&1 &
 wait_started "$LOG"
 code=$?

@@ -111,7 +111,7 @@ public final class FluidUtil {
     }
 
     public static void playSound(FluidStack fluid, Player player, @Nullable BlockPos pos, boolean fill) {
-        SoundEvent sound = fluid.getFluid().isSame(Fluids.LAVA)
+        SoundEvent sound = fluid.getFluid() == Fluids.LAVA
                 ? (fill ? SoundEvents.BUCKET_FILL_LAVA : SoundEvents.BUCKET_EMPTY_LAVA)
                 : (fill ? SoundEvents.BUCKET_FILL : SoundEvents.BUCKET_EMPTY);
         BlockPos at = pos != null ? pos : player.blockPosition();

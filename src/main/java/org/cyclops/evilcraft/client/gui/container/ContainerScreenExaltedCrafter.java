@@ -38,7 +38,7 @@ public class ContainerScreenExaltedCrafter extends ContainerScreenExtended<Conta
 
     @Override
     public boolean charTyped(CharacterEvent evt) {
-        return handleKeyCode(new KeyEvent(evt.codepoint(), 0, 0)) || super.charTyped(evt);
+        return handleKeyCode(new KeyEvent(evt.codepoint(), 0, 0, false)) || super.charTyped(evt);
     }
 
     @Override
@@ -89,7 +89,9 @@ public class ContainerScreenExaltedCrafter extends ContainerScreenExtended<Conta
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int x, int y) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        int x = guiGraphics.mouseX();
+        int y = guiGraphics.mouseY();
         // super.drawGuiContainerForegroundLayer(matrixStack, x, y);
         ItemStack itemStack = container.getItemStack(this.minecraft.player);
         Component name = Component.translatable("gui.exalted_crafting");

@@ -91,7 +91,7 @@ public class BlockEntityEternalWater extends CyclopsBlockEntity {
 
         @Override
         public int extract(int tank, FluidResource resource, int amount, TransactionContext transaction) {
-            return amount;
+            return resource.equals(getResource(tank)) ? amount : 0;
         }
     }
 

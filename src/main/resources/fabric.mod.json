@@ -24,7 +24,7 @@
   "depends": {
     "fabricloader": ">=${fabric_loader_version}",
     "fabric-api": "*",
-    "minecraft": "~${minecraft_version}",
+    "minecraft": "~26.4",
     "java": ">=25",
     "cyclopscore": ">=${cyclopscore_version}",
     "forgeconfigapiport": "*"

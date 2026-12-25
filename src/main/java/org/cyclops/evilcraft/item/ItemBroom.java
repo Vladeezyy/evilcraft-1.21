@@ -1,7 +1,7 @@
 package org.cyclops.evilcraft.item;
 
 import org.cyclops.evilcraft.fabric.cyclopscore.helper.IModHelpersNeoForge;
-import org.cyclops.evilcraft.fabric.event.RenderGuiEvent;
+import org.cyclops.evilcraft.fabric.event.RenderHudEvent;
 import org.cyclops.evilcraft.fabric.event.ComputeFovModifierEvent;
 import com.google.common.collect.Sets;
 import net.minecraft.ChatFormatting;

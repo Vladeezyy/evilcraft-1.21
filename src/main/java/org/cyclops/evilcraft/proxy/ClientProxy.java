@@ -2,7 +2,7 @@ package org.cyclops.evilcraft.proxy;
 
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import org.cyclops.evilcraft.fabric.cyclopscore.client.key.RegisterKeyMappingsEvent;
-import org.cyclops.evilcraft.fabric.event.RenderGuiEvent;
+import org.cyclops.evilcraft.fabric.event.RenderHudEvent;
 import net.minecraft.client.KeyMapping;
 import org.cyclops.evilcraft.fabric.cyclopscore.client.key.IKeyRegistry;
 import org.cyclops.evilcraft.fabric.cyclopscore.init.ModBaseNeoForge;
@@ -53,7 +53,7 @@ public class ClientProxy extends ClientProxyComponent {
     public void registerEventHooks() {
         super.registerEventHooks();
 
-        RenderGuiEvent.Post.addListener(new RenderOverlayEventHook()::onRenderOverlayEvent);
+        RenderHudEvent.Post.addListener(new RenderOverlayEventHook()::onRenderOverlayEvent);
     }
 
     @Override

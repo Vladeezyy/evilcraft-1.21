@@ -403,7 +403,7 @@ public class InfoBookParser {
      * @return The valid ingredient.
      */
     public static Ingredient createOptionalIngredientFromIngredient(Element ingredientNode) {
-        return invalidAppendixExceptionThrowableOr(() -> createIngredientFromIngredient(ingredientNode), Ingredient.of());
+        return invalidAppendixExceptionThrowableOr(() -> createIngredientFromIngredient(ingredientNode), Ingredient.of(java.util.stream.Stream.empty()));
     }
 
     /**

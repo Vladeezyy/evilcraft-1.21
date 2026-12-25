@@ -1,7 +1,8 @@
 package org.cyclops.evilcraft.block;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfigCommon;
 import org.cyclops.cyclopscore.init.IModBase;
 import org.cyclops.evilcraft.EvilCraft;
@@ -20,7 +21,7 @@ public class BlockDarkBrickConfig extends BlockConfigCommon<IModBase> {
                 (eConfig, properties) -> new Block(properties
                         .requiresCorrectToolForDrops()
                         .strength(5.0F)
-                        .sound(SoundType.STONE)
+                        .sound(BlockSoundSets.STONE)
                         .isValidSpawn((state, level, pos, type) -> false)),
                 getDefaultItemConstructor(EvilCraft._instance)
         );

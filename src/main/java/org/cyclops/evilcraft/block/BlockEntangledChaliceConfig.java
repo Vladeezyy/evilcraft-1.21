@@ -1,9 +1,10 @@
 package org.cyclops.evilcraft.block;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.SoundType;
 import org.cyclops.evilcraft.fabric.capabilities.Capabilities;
 import org.cyclops.evilcraft.fabric.capabilities.RegisterCapabilitiesEvent;
 import org.cyclops.evilcraft.fabric.event.BuildCreativeModeTabContentsEvent;
@@ -34,7 +35,7 @@ public class BlockEntangledChaliceConfig extends BlockConfigCommon<ModBaseNeoFor
                 (eConfig, properties) -> new BlockEntangledChalice(properties
                         .requiresCorrectToolForDrops()
                         .strength(2.5F)
-                        .sound(SoundType.STONE)),
+                        .sound(BlockSoundSets.STONE)),
                 (eConfig, block) -> new ItemEntangledChalice(block, eConfig.createDefaultItemProperties())
         );
         RegisterCapabilitiesEvent.addListener(this::registerCapability);

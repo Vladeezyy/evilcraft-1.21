@@ -57,8 +57,8 @@ public class BlockDarkOre extends Block implements IInformationProvider {
     }
 
     @Override
-    protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack tool, boolean dropExperience) {
-        super.spawnAfterBreak(state, level, pos, tool, dropExperience);
+    protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack tool, boolean dropExperience, @javax.annotation.Nullable Entity breaker) {
+        super.spawnAfterBreak(state, level, pos, tool, dropExperience, breaker);
         if (dropExperience) {
             this.tryDropExperience(level, pos, tool, UniformInt.of(1, INCREASE_XP));
         }

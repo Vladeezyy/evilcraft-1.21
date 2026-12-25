@@ -1,14 +1,18 @@
 package org.cyclops.evilcraft.fabric.fluids;
 
 import com.google.common.collect.Maps;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.material.Fluid;
 
 import javax.annotation.Nullable;
 import java.util.Map;
 
 /**
  * Properties of a fluid that are not part of vanilla's fluid class: used for Fabric's fluid variant attributes.
+ * The builder also passes on vanilla's properties, so that the fluid configs read as on NeoForge.
  */
 public class FluidType {
 
@@ -46,12 +50,20 @@ public class FluidType {
         return properties.canHydrate;
     }
 
+    /**
+     * @return Vanilla's part of the properties, for the constructor of the fluid.
+     */
+    Fluid.Properties getVanillaProperties() {
+        return properties.vanilla;
+    }
+
     @Nullable
     public SoundEvent getSound(SoundActions action) {
         return properties.sounds.get(action);
     }
 
     public static class Properties {
+        private final Fluid.Properties vanilla = Fluid.Properties.of().explosionResistance(1);
         private String descriptionId = "fluid.unknown";
         private int density = 1000;
         private int viscosity = 1000;
@@ -64,6 +76,19 @@ public class FluidType {
 
         public static Properties create() {
             return new Properties();
+        }
+
+        public Properties bucketItem(ResourceKey<Item> bucketItem) {
+            this.vanilla.bucketItem(bucketItem);
+            return this;
+        }
+
+        /**
+         * @param pickupSound The sound of filling a bucket.
+         */
+        public Properties soundEvent(SoundEvent pickupSound) {
+            this.vanilla.soundEvent(pickupSound);
+            return sound(SoundActions.BUCKET_FILL, pickupSound);
         }
 
         public Properties descriptionId(String descriptionId) {

@@ -22,10 +22,10 @@ public final class FluidHelpersFabricExtra {
         if (fluid == Fluids.EMPTY) {
             return "block.minecraft.air";
         }
-        if (fluid.isSame(Fluids.WATER)) {
+        if (fluid == Fluids.WATER) {
             return "block.minecraft.water";
         }
-        if (fluid.isSame(Fluids.LAVA)) {
+        if (fluid == Fluids.LAVA) {
             return "block.minecraft.lava";
         }
         return Util.makeDescriptionId("fluid_type", BuiltInRegistries.FLUID.getKey(fluid));

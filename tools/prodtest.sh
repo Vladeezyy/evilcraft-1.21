@@ -8,7 +8,9 @@ kill_dev() { pkill -f "$(pwd).*(loom-cache|net\.fabricmc)" 2>/dev/null; pkill -f
 mkdir -p build run-prod-server run-prod
 echo "eula=true" > run-prod-server/eula.txt
 rm -rf run-prod-server/world
-if lsof -iTCP:25565 -sTCP:LISTEN >/dev/null 2>&1; then echo "PORT BUSY: 25565"; exit 1; fi
+PORT=${PORT:-25565}   # PORT=25650 tools/...: another port when 25565 is taken
+if lsof -iTCP:"$PORT" -sTCP:LISTEN >/dev/null 2>&1; then echo "PORT BUSY: $PORT"; exit 1; fi
+printf 'server-port=%s\n' "$PORT" > run-prod-server/server.properties
 LOG=build/prodserver.log
 echo "=== Fabric production server"
 ./gradlew prodServer --console=plain > "$LOG" 2>&1 &

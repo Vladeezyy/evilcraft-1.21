@@ -691,7 +691,7 @@ public class EntityVengeanceSpirit extends EntityNoMob {
     @Override
     protected boolean updateFluidInteraction() {
         // Ignore water movement and particles
-        return this.wasTouchingWater;
+        return this.isInWater();
     }
 
     @Override
