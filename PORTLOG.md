@@ -1,6 +1,6 @@
 # Port log: EvilCraft Fabric 1.21.1 -> 26.1.2 -> 26.2 -> 26.3 -> 26.4 (WIP)
 
-Status of this branch, 26.4 (2026-12-25, built against 26.4.1): **works on server and client in automatic tests; nobody has played it, no release.**
+Status of this branch, 26.4 (2026-12-25, built against 26.4.1): **works on server and client in automatic tests; nobody has played it; released as 1.2.109.1+26.4.1.**
 - Built on mc/26.3; upstream's `master-26` merged from 267a5e7da to 4a88f06a5 with `merge_upstream.py`: its 26.4 and 26.4.1 updates and the fixes #1299, #1300, #1308, #1317, #1325 with their GameTests. Mod version stays 1.2.109.1.
 - GameTests 122/122, client scene 32 checks OK, production server and client OK, all on 26.4.1. GameTests 122/122 on 26.4 as well (Fabric API 0.170.0), with byte-identical classes; no client run on 26.4.
 - Fluids: one `Fluid` per liquid (`BaseFlowingFluid`, vanilla `Fluid.Properties`); `<id>_flowing` is a registry alias, added after the fluid itself. 26.4 lets every fluid push and slow entities on Fabric too, so blood and poison now do.
