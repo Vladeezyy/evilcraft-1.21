@@ -6,6 +6,11 @@
 
 **Dark magic, blood and vengeful spirits.**
 
+<p align="center">
+  <a href="https://discord.gg/FPCQumm8kn"><img src="docs/discord.png" alt="Chat with us on Discord" height="56"></a>
+  <a href="https://github.com/Vladeezyy/evilcraft-1.21/issues"><img src="docs/report-a-bug.png" alt="Report a bug" height="56"></a>
+</p>
+
 [![Minecraft 26.4](https://img.shields.io/badge/Minecraft-26.4-3c8527)](https://www.minecraft.net)
 [![Fabric Loader 0.20.1](https://img.shields.io/badge/Fabric%20Loader-0.20.1%2B-dbd0b4)](https://fabricmc.net)
 [![Java 25](https://img.shields.io/badge/Java-25-b07219)](https://adoptium.net)
